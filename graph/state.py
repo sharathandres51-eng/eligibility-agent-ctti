@@ -16,3 +16,6 @@ class BenefitsAgentState(TypedDict):
     human_decision: Optional[str]  # "approved" or "rejected"
     audit_entry: dict
     error: Optional[str]
+    caseworker_explanation: str  # Explanation for human reviewer
+    selected_schemes: List[str]  # Schemes the agent selected to investigate
+    scheme_selection_reasoning: str  # LLM's reasoning for scheme selection

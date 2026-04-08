@@ -11,8 +11,8 @@ import sys
 from apscheduler.schedulers.blocking import BlockingScheduler
 from dotenv import load_dotenv
 
-from engine.schemes import get_active_schemes
-from graph.workflow import run_agent_workflow
+from engine.schemes import get_active_schemes, get_scheme_by_name
+from graph.workflow import run_agent_workflow, run_scheme_selector
 from utils.langsmith_setup import setup_langsmith
 
 load_dotenv()
@@ -47,19 +47,34 @@ def mark_as_notified(profiles: list, profile_id: str, scheme_name: str):
 
 def run_eligibility_scan():
     """
-    Trigger B: Scan all citizen profiles against all active schemes.
-    Eligible profiles are queued for human review.
+    Trigger B: Scan all citizen profiles using agent-selected schemes.
+    The agent reasons about which schemes to investigate per citizen,
+    then the rule engine makes the deterministic eligibility call.
     """
     profiles = load_citizen_profiles()
-    schemes = get_active_schemes()
 
     scanned = 0
     eligible = 0
 
     for profile in profiles:
-        for scheme in schemes:
+        # Step 1: Agent selects which schemes to investigate
+        selection_result = run_scheme_selector(profile)
+        selected_schemes = selection_result["selected_schemes"]
+        reasoning = selection_result["scheme_selection_reasoning"]
+
+        print(f"  [{profile['id']}] Agent selected schemes: {selected_schemes}")
+        print(f"  [{profile['id']}] Reasoning: {reasoning}")
+
+        # Step 2: Run eligibility check only for selected schemes
+        for scheme_name in selected_schemes:
             # Skip if already notified for this scheme
-            if scheme["name"] in profile.get("already_notified", {}):
+            if scheme_name in profile.get("already_notified", {}):
+                continue
+
+            try:
+                scheme = get_scheme_by_name(scheme_name)
+            except ValueError:
+                print(f"  [{profile['id']}] Unknown scheme '{scheme_name}' — skipping")
                 continue
 
             scanned += 1
@@ -68,10 +83,9 @@ def run_eligibility_scan():
             if result.get("eligibility_result"):
                 eligible += 1
 
-            # In non-UI mode, auto-approve for demo purposes
             if result.get("human_decision") == "pending":
                 print(
-                    f"  [PENDING REVIEW] {profile['id']} → {scheme['name']} "
+                    f"  [PENDING REVIEW] {profile['id']} → {scheme_name} "
                     f"(eligible={result['eligibility_result']})"
                 )
 

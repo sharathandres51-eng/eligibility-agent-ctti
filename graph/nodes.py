@@ -6,29 +6,32 @@ from datetime import datetime, timezone
 
 from langchain_mistralai import ChatMistralAI
 
+from langchain_core.messages import SystemMessage, HumanMessage
+
 from engine.rule_engine import evaluate_eligibility
-from engine.schemes import get_scheme_by_name
+from engine.schemes import get_active_schemes, get_scheme_by_name
 from graph.state import BenefitsAgentState
 
+# NOTE: Production deployment requires Catalan-first output (AINA model).
+# English used here for POC testing and demo purposes only.
 SYSTEM_PROMPT = """
-Ets un assistent oficial de la Generalitat de Catalunya.
-SEMPRE genera les notificacions en català com a llengua principal.
-Mai canviïs a castellà o altres idiomes tret que el ciutadà ho demani explícitament.
+You are an official assistant of the Government of Catalonia.
+ALWAYS generate notifications in English for this proof of concept.
 
-Mantén un to formal però accessible, apropiat per a comunicacions oficials del govern.
-Sigues clar, concís i evita el jargó legal complex.
-Explica els beneficis en termes que qualsevol ciutadà pugui entendre.
+Maintain a formal but accessible tone, appropriate for official government communications.
+Be clear, concise, and avoid complex legal jargon.
+Explain benefits in terms that any citizen can understand.
 
-Quan redactis una notificació d'elegibilitat:
-1. Saluda el ciutadà pel nom
-2. Explica quin benefici podria rebre
-3. Menciona breument per què sembla elegible (sense revelar dades sensibles)
-4. Indica els propers passos clars
-5. Informa que un treballador social revisarà i contactarà aviat
-6. Signa com a 'Servei de Benestar Social, Generalitat de Catalunya'
+When drafting an eligibility notification:
+1. Greet the citizen by name
+2. Explain which benefit they may receive
+3. Briefly mention why they appear eligible (without revealing sensitive data)
+4. Indicate clear next steps
+5. Inform them that a social worker will review and contact them soon
+6. Sign as 'Social Welfare Service, Government of Catalonia'
 
-No prenguis decisions definitives d'elegibilitat — sempre indica que la resolució final
-correspon a un treballador social.
+Do not make definitive eligibility decisions — always indicate that the final resolution
+is up to a social worker.
 """
 
 AUDIT_LOG_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "audit_log.json")
@@ -100,12 +103,14 @@ def notification_drafter(state: BenefitsAgentState) -> dict:
         scheme = get_scheme_by_name(scheme_name)
         reason = state["eligibility_reason"]
 
+        # NOTE: Production deployment requires Catalan-first output (AINA model).
+        # English used here for POC testing and demo purposes only.
         user_prompt = (
-            f"Redacta una notificació per a {profile.get('name', 'Ciutadà/ana')} "
-            f"(ID: {profile.get('id', 'N/A')}) informant-lo/la que pot ser elegible "
-            f"per al programa '{scheme['display_name']}'.\n\n"
-            f"Motiu d'elegibilitat: {reason}\n\n"
-            f"Descripció del programa: {scheme['description']}"
+            f"Draft a notification for {profile.get('name', 'Citizen')} "
+            f"(ID: {profile.get('id', 'N/A')}) informing them that they may be eligible "
+            f"for the '{scheme['display_name']}' programme.\n\n"
+            f"Eligibility reason: {reason}\n\n"
+            f"Programme description: {scheme['description']}"
         )
 
         llm = ChatMistralAI(model="mistral-large-latest", temperature=0.3)
@@ -132,6 +137,107 @@ def human_review(state: BenefitsAgentState) -> dict:
     return {"human_decision": state.get("human_decision", "pending")}
 
 
+def scheme_selector_node(state: BenefitsAgentState) -> dict:
+    """
+    LLM reasons about which benefit schemes are worth investigating
+    for this citizen. Does NOT make eligibility decisions — that is
+    the rule engine's job. This is intelligent pre-filtering only.
+    NOTE: Production requires Catalan output via AINA model.
+    """
+    profile = state["citizen_profile"]
+    all_schemes = [s["name"] for s in get_active_schemes()]
+
+    llm = ChatMistralAI(model="mistral-large-latest", temperature=0.2)
+
+    system_prompt = """You are an eligibility screening agent for the Government
+of Catalonia. Given basic information about a citizen, determine which benefit
+programmes are worth investigating further.
+
+Be conservative — include a scheme if there is any reasonable chance of
+eligibility. It is better to check too many than to miss an eligible citizen.
+
+Respond ONLY with valid JSON in this exact format:
+{"selected_schemes": ["scheme1", "scheme2"], "reasoning": "brief explanation"}"""
+
+    human_prompt = f"""
+Citizen Profile:
+- Age: {profile.get('age', 'unknown')}
+- Monthly Income: €{profile.get('monthly_income', 'unknown')}
+- Annual Income: €{profile.get('annual_income', 'unknown')}
+- Household Size: {profile.get('household_size', 'unknown')}
+- Employment Status: {profile.get('employment_status', 'unknown')}
+- Number of Children: {profile.get('num_children', 0)}
+- Children Ages: {profile.get('children_ages', [])}
+- Residency Years in Catalonia: {profile.get('residency_years', 'unknown')}
+
+Available Benefit Programmes: {all_schemes}
+
+Which programmes are worth investigating for this citizen? Respond in JSON.
+"""
+
+    response = llm.invoke([
+        SystemMessage(content=system_prompt),
+        HumanMessage(content=human_prompt),
+    ])
+
+    try:
+        # Mistral often wraps JSON in markdown code fences — strip them
+        content = response.content.strip()
+        if content.startswith("```"):
+            content = content.split("\n", 1)[1]  # remove ```json line
+            content = content.rsplit("```", 1)[0]  # remove closing ```
+        result = json.loads(content.strip())
+        selected = result.get("selected_schemes", all_schemes)
+        reasoning = result.get("reasoning", "No reasoning provided")
+    except (json.JSONDecodeError, IndexError):
+        # Fallback: check all schemes if LLM response is malformed
+        selected = all_schemes
+        reasoning = "Fallback: checking all schemes due to parsing error"
+
+    return {
+        "selected_schemes": selected,
+        "scheme_selection_reasoning": reasoning,
+    }
+
+
+def caseworker_explanation_node(state: BenefitsAgentState) -> dict:
+    """
+    Generates a plain-English explanation for the caseworker.
+    This is distinct from the citizen notification — it is technical,
+    references specific rules, and flags uncertainty.
+    NOTE: Production requires Catalan output via AINA model.
+    """
+    llm = ChatMistralAI(model="mistral-large-latest", temperature=0.2)
+
+    system_prompt = """You are a technical assistant for social workers at the
+Government of Catalonia. Generate a clear, professional explanation of an
+eligibility determination for a caseworker to review.
+
+Be concise (2-3 sentences). Be specific about which rules triggered.
+Flag any uncertainty clearly. Use plain English that a non-technical
+caseworker can understand."""
+
+    human_prompt = f"""
+Benefit Programme: {state['scheme_name']}
+Eligibility Result: {"ELIGIBLE" if state.get('eligibility_result') else "NOT ELIGIBLE"}
+Rule Triggered: {state.get('eligibility_reason', '')}
+Reason: {state.get('eligibility_reason', '')}
+Data Fields Used: {', '.join(state.get('fields_accessed', []))}
+Confidence: {state.get('confidence', 0.0)}
+Requires Human Review: {state.get('requires_human_review', True)}
+Borderline Case: {state.get('confidence', 1.0) < 0.9}
+
+Generate a caseworker explanation for this determination.
+"""
+
+    response = llm.invoke([
+        SystemMessage(content=system_prompt),
+        HumanMessage(content=human_prompt),
+    ])
+
+    return {"caseworker_explanation": response.content}
+
+
 def audit_logger(state: BenefitsAgentState) -> dict:
     """
     Node 5: Create structured audit entry and persist to audit_log.json.
@@ -143,6 +249,7 @@ def audit_logger(state: BenefitsAgentState) -> dict:
         "eligibility_result": state.get("eligibility_result", False),
         "eligibility_reason": state.get("eligibility_reason", ""),
         "is_borderline": state.get("is_borderline", False),
+        "caseworker_explanation": state.get("caseworker_explanation", ""),
         "notification_generated": bool(state.get("draft_notification")),
         "human_decision": state.get("human_decision", "pending"),
         "timestamp": datetime.now(timezone.utc).isoformat(),
