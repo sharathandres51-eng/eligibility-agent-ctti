@@ -1,0 +1,450 @@
+[
+  {
+    "profile_id": "CAT-006",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "Situació laboral 'employed' no qualifica (requerit: seeking_work, unable_to_work); Ingressos mensuals €2500.00 superen el llindar €1063.94 per a unitat familiar de 3",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-07T20:53:18.715711+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-001",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 34, residència 5 anys, situació laboral 'seeking_work', ingressos €580.00/mes (llindar €864.45)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:00:14.544024+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-001",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris Beques Menjador: 1 fill(s) en edat elegible, escola public, ingressos €6960.00/any (llindar €11862.12)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:00:41.758992+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-002",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 45, residència 10 anys, situació laboral 'seeking_work', ingressos €400.00/mes (llindar €664.96)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:01:06.125853+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-002",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:01:06.135908+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-003",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 28, residència 4 anys, situació laboral 'unable_to_work', ingressos €500.00/mes (llindar €1063.94)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:01:37.540358+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-003",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:01:37.551054+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-004",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 55, residència 20 anys, situació laboral 'seeking_work', ingressos €300.00/mes (llindar €664.96)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:01:57.319362+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-004",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:01:57.334119+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-005",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 30, residència 3 anys, situació laboral 'seeking_work', ingressos €620.00/mes (llindar €864.45)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.780615+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-005",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.793181+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-006",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "Situació laboral 'employed' no qualifica (requerit: seeking_work, unable_to_work); Ingressos mensuals €2500.00 superen el llindar €1063.94 per a unitat familiar de 3",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.797201+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-006",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "Ingressos anuals €30000.00 superen el llindar €11862.12 per a 1 fill(s)",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.801631+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-007",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "Edat 20 fora del rang requerit (23-65)",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.806031+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-007",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.809253+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-008",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "Residència de 1 anys insuficient (mínim 2); Situació laboral 'employed' no qualifica (requerit: seeking_work, unable_to_work)",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.812430+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-008",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:07.823171+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-009",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 38, residència 5 anys, situació laboral 'seeking_work', ingressos €650.00/mes (llindar €664.96)",
+    "is_borderline": true,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:33.537984+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-009",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:33.550034+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-010",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris RGC: edat 42, residència 7 anys, situació laboral 'seeking_work', ingressos €840.00/mes (llindar €864.45)",
+    "is_borderline": true,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:52.127580+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-010",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "No té fills registrats; Cap fill matriculat a escola; Tipus d'escola 'none' no qualifica (requerit: public, subsidised); Cap fill en edat elegible (3-16 anys). Edats actuals: []",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:52.139799+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-011",
+    "scheme": "RGC",
+    "fields_accessed": [
+      "monthly_income",
+      "household_size",
+      "employment_status",
+      "residency_years",
+      "age"
+    ],
+    "eligibility_result": false,
+    "eligibility_reason": "Situació laboral 'employed' no qualifica (requerit: seeking_work, unable_to_work)",
+    "is_borderline": false,
+    "notification_generated": false,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:02:52.144880+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  },
+  {
+    "profile_id": "CAT-011",
+    "scheme": "Beques Menjador",
+    "fields_accessed": [
+      "annual_income",
+      "num_children",
+      "children_ages",
+      "school_enrolled",
+      "school_type",
+      "residency_years"
+    ],
+    "eligibility_result": true,
+    "eligibility_reason": "Compleix tots els criteris Beques Menjador: 2 fill(s) en edat elegible, escola public, ingressos €8400.00/any (llindar €13862.12)",
+    "is_borderline": false,
+    "notification_generated": true,
+    "human_decision": null,
+    "timestamp": "2026-04-08T08:03:03.778602+00:00",
+    "regulatory_note": "EU AI Act Article 22 — human review pending",
+    "error": null
+  }
+]
