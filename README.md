@@ -16,79 +16,79 @@ The agent uses a **neuro-symbolic** architecture. The LLM handles reasoning and 
 
 ```
                          ┌─────────────────────┐
-                         │   Citizen Profiles   │
-                         │ (synthetic_profiles) │
+                         │   Citizen Profiles  │
+                         │ (synthetic_profiles)│
                          └──────────┬──────────┘
                                     │
                                     ▼
                     ┌───────────────────────────────┐
                     │      SCHEME SELECTOR          │
                     │  LLM reasons about which      │
-                    │  benefit schemes are worth     │  ◄── Mistral LLM call #1
-                    │  investigating for this        │      (1 per citizen)
-                    │  citizen                       │
+                    │  benefit schemes are worth    │  ◄── Mistral LLM call #1
+                    │  investigating for this       │      (1 per citizen)
+                    │  citizen                      │
                     └───────────────┬───────────────┘
                                     │
                          selected_schemes[]
                                     │
-                    ┌───────────────▼───────────────┐
-          ┌─────── │   FOR EACH selected scheme:    │ ───────┐
+                   ┌───────────────▼───────────────┐
+          ┌─────── │   FOR EACH selected scheme:   │ ─────── ┐
           │        └───────────────────────────────┘         │
-          │                                                   │
-          ▼                                                   │
+          │                                                  │
+          ▼                                                  │
 ┌─────────────────┐                                          │
 │ PROFILE LOADER  │  Whitelist only fields needed            │
 │                 │  for this scheme (GDPR)                  │
 └────────┬────────┘                                          │
-         │                                                    │
-         ▼                                                    │
+         │                                                   │
+         ▼                                                   │
 ┌─────────────────┐                                          │
 │  RULE ENGINE    │  Pure Python. No LLM.                    │
 │                 │  Checks income thresholds,               │
 │                 │  age, residency, etc.                    │
 │                 │  Sets eligibility_result                 │
 └────────┬────────┘                                          │
-         │                                                    │
-         ▼                                                    │
+         │                                                   │
+         ▼                                                   │
 ┌─────────────────────────┐                                  │
 │ CASEWORKER EXPLANATION  │                                  │
-│ LLM generates a plain   │  ◄── Mistral LLM call #2       │
+│ LLM generates a plain   │  ◄── Mistral LLM call #2         │
 │ English explanation of   │      (1 per scheme check)       │
-│ the determination for    │                                  │
-│ the caseworker           │                                  │
+│ the determination for    │                                 │
+│ the caseworker           │                                 │
 └────────┬────────────────┘                                  │
-         │                                                    │
+         │                                                   │
     ┌────┴────┐                                              │
     │eligible?│                                              │
     └┬───────┬┘                                              │
      │       │                                               │
    Yes       No ──────────────────────────┐                  │
-     │                                     │                  │
-     ▼                                     │                  │
-┌──────────────────────┐                   │                  │
-│ NOTIFICATION DRAFTER │                   │                  │
-│ LLM drafts citizen   │ ◄── LLM #3      │                  │
-│ notification letter  │    (eligible      │                  │
-└──────────┬───────────┘     only)         │                  │
-           │                               │                  │
-           ▼                               │                  │
-┌──────────────────┐                       │                  │
-│  HUMAN REVIEW    │                       │                  │
-│  Caseworker sees │                       │                  │
-│  explanation +   │                       │                  │
-│  draft, then     │                       │                  │
-│  Approve/Reject  │                       │                  │
-└──────────┬───────┘                       │                  │
-           │                               │                  │
-           ▼                               ▼                  │
+     │                                     │                 │
+     ▼                                     │                 │
+┌──────────────────────┐                   │                 │
+│ NOTIFICATION DRAFTER │                   │                 │
+ 
+│ notification letter  │    (eligible      │                 │
+└──────────┬───────────┘     only)         │                 │
+           │                               │                 │
+           ▼                               │                 │
+┌──────────────────┐                       │                 │
+│  HUMAN REVIEW    │                       │                 │
+│  Caseworker sees │                       │                 │
+│  explanation +   │                       │                 │
+│  draft, then     │                       │                 │
+│  Approve/Reject  │                       │                 │
+└──────────┬───────┘                       │                 │
+           │                               │                 │
+           ▼                               ▼                 │
    ┌───────────────────────────────────────────┐             │
-   │            AUDIT LOGGER                    │             │
-   │  Writes full trace to audit_log.json       │             │
-   │  Fields accessed, determination, decision, │             │
-   │  caseworker explanation, regulatory note    │             │
+   │            AUDIT LOGGER                    │            │
+   │  Writes full trace to audit_log.json       │            │
+   │  Fields accessed, determination, decision, │            │
+   │  caseworker explanation, regulatory note    │           │
    └───────────────────────────────────────────┘             │
-                                                              │
-          └──────────── next scheme ──────────────────────────┘
+                                                             │
+          └──────────── next scheme ─────────────────────────┘
 ```
 
 ### What each LLM call does
